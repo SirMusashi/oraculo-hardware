@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oráculo de Hardware v1.0</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <div class="main-container">
+        <header>
+            <h1>🖥️ Oráculo de Hardware</h1>
+            <p class="subtitle">Análise de compatibilidade, gargalos e refrigeração via IA</p>
+        </header>
+
+        <div class="chat-box">
+            <textarea id="perguntaInput" placeholder="Ex: Tenho um Ryzen 5 5600, qual placa de vídeo combina sem dar gargalo?"></textarea>
+            
+            <button onclick="enviarPergunta()" id="btnEnviar">
+                <span>Consultar Especialista</span>
+            </button>
+        </div>
+
+        <div id="loading" class="status-msg hidden">
+            <span class="spinner">⚙️</span> Processando dados térmicos...
+        </div>
+
+        <div id="resultado" class="response-card hidden">
+            <h3>Diagnóstico:</h3>
+            <div id="textoResposta"></div>
+        </div>
+    </div>
+
+    <script>
+        async function enviarPergunta() {
+            const input = document.getElementById('perguntaInput');
+            const btn = document.getElementById('btnEnviar');
+            const loading = document.getElementById('loading');
+            const resultado = document.getElementById('resultado');
+            const textoResposta = document.getElementById('textoResposta');
+
+            const pergunta = input.value.trim();
+            if (!pergunta) return alert("Digite sua dúvida de hardware!");
+
+            
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+            loading.classList.remove('hidden');
+            resultado.classList.add('hidden');
+
+            try {
+                
+                const response = await fetch('/api/perguntar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ msg: pergunta })
+                });
+
+                const data = await response.json();
+
+                
+                textoResposta.innerHTML = marked.parse(data.resposta);
+                resultado.classList.remove('hidden');
+
+            } catch (error) {
+                textoResposta.innerText = "Erro de conexão: O servidor superaqueceu! Tente novamente.";
+                resultado.classList.remove('hidden');
+            } finally {
+                
+                loading.classList.add('hidden');
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        }
+    </script>
+</body>
+</html>

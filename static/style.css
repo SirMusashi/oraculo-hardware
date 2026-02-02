@@ -1,0 +1,120 @@
+/* Reset básico */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #121212; 
+    color: #e0e0e0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.main-container {
+    background-color: #1e1e1e;
+    width: 90%;
+    max-width: 700px;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 255, 127, 0.15); 
+    border: 1px solid #333;
+}
+
+header { text-align: center; margin-bottom: 2rem; }
+
+h1 { font-size: 2rem; color: #fff; margin-bottom: 0.5rem; }
+.subtitle { color: #888; font-size: 0.9rem; letter-spacing: 1px; }
+
+textarea {
+    width: 100%;
+    height: 120px;
+    background-color: #252526;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    color: white;
+    font-size: 1rem;
+    resize: none;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+textarea:focus { border-color: #00ff7f; }
+
+button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #00ff7f; 
+    color: #121212;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.3s;
+}
+
+button:hover { background-color: #00cc66; }
+button:active { transform: scale(0.98); }
+
+
+.hidden { display: none; }
+
+.status-msg {
+    text-align: center;
+    margin-top: 20px;
+    color: #00ff7f;
+    font-family: monospace;
+}
+
+.spinner {
+    display: inline-block;
+    animation: rotation 2s infinite linear;
+}
+
+.response-card {
+    margin-top: 25px;
+    background-color: #2d2d2d;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #00ff7f;
+}
+
+.response-card h3 { color: #00ff7f; margin-bottom: 10px; font-size: 1.1rem; }
+#textoResposta { line-height: 1.6; white-space: pre-wrap; }
+
+@keyframes rotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(359deg); }
+}
+
+
+#textoResposta table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    background-color: #252526;
+}
+
+#textoResposta th, #textoResposta td {
+    border: 1px solid #444;
+    padding: 10px;
+    text-align: left;
+}
+
+#textoResposta th {
+    background-color: #1e1e1e;
+    color: #00ff7f; 
+}
+
+#textoResposta h3, #textoResposta h4 {
+    color: #00ff7f;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+#textoResposta strong {
+    color: #fff; 
+}
